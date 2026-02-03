@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .heart {
+            margin-bottom: 20px;
+        }
+
+        .heart img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .question {
+            display: block;
+        }
+
+        .result {
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 30px;
+            min-height: 80px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #d63384 100%);
+            color: white;
+            padding: 15px 40px;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(214, 51, 132, 0.4);
+        }
+
+        #noBtn {
+            background: #f0f0f0;
+            color: #666;
+            padding: 10px 30px;
+        }
+
+        #noBtn:hover {
+            background: #e0e0e0;
+        }
+
+        .celebration {
+            font-size: 24px;
+            color: #d63384;
+            line-height: 1.6;
+        }
+
+        .celebration-emoji {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .location {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">
+            <img src="valentines-cat.jpeg" alt="Valentine's Day cat cupid"> 
+            </div>
+        <div id="questionSection" class="question">
+            <h1>Will You Be My Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="selectYes()">Yes! </button>
+                <button id="noBtn" onclick="tryNo()">No</button>
+            </div>
+        </div>
+
+        <div id="resultSection" class="result">
+            <div class="celebration-emoji">🎉💖✨</div>
+            <div class="celebration">
+                Congratulations!<br>
+                You are going to<br>
+                <div class="location">OSA</div>
+                for Valentine's Day!
+            </div>
+            <div class="celebration-emoji">🥰💐🎊</div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        function tryNo() {
+            noClickCount++;
+            
+            // Grow the Yes button
+            const currentPadding = 15 + (noClickCount * 5);
+            const currentFontSize = 18 + (noClickCount * 3);
+            
+            yesBtn.style.padding = `${currentPadding}px ${currentPadding + 25}px`;
+            yesBtn.style.fontSize = `${currentFontSize}px`;
+            
+            // Shrink the No button
+            if (noClickCount >= 3) {
+                const shrinkPadding = Math.max(5, 10 - (noClickCount - 3) * 2);
+                const shrinkFontSize = Math.max(10, 18 - (noClickCount - 3) * 2);
+                noBtn.style.padding = `${shrinkPadding}px ${shrinkPadding + 10}px`;
+                noBtn.style.fontSize = `${shrinkFontSize}px`;
+            }
+            
+            // Add a little shake animation to the No button
+            noBtn.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                noBtn.style.animation = '';
+            }, 500);
+        }
+
+        function selectYes() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+        }
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
